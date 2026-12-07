@@ -1,0 +1,18 @@
+{
+  "palette_id": "lavender-blue-jade-gold-rose",
+  "source_tints": ["#C6BCD4", "#C3E1F8", "#A9E9E4", "#FEEBAA", "#F4B4BB"],
+  "source_accents": ["#38657B", "#3B705B", "#78594D"],
+  "topic_marks": ["#665078", "#4C6094", "#38657B", "#146E72", "#3B705B", "#806016", "#78594D", "#963A53"],
+  "topic_tints": ["#C6BCD4", "#C6D0ED", "#C3E1F8", "#A9E9E4", "#C2DECC", "#FEEBAA", "#EDD1B4", "#F4B4BB"],
+  "ordered_scale": ["#45374F", "#38657B", "#3F827F", "#D1AE5B", "#F4B4BB", "#FCE9DB"],
+  "diverging_scale": ["#38657B", "#C3E1F8", "#FAF8F4", "#F4B4BB", "#963A53"],
+  "ink": "#222831",
+  "muted": "#535D66",
+  "grid": "#DDDCE3",
+  "plot_surface": "#FCFCFD",
+  "soft_grid": "#EBEAEE",
+  "missing": "#EFEFF2",
+  "artifact_edge": "#526579",
+  "other_topic": "#7D96A7",
+  "outlier": "#737780"
+}

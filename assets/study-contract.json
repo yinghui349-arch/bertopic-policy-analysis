@@ -1,0 +1,149 @@
+{
+  "study_id": "",
+  "assurance_level": "",
+  "claim_scope": "",
+  "authorization_basis": "",
+  "provisional_defaults": {
+    "used": false,
+    "provenance": [],
+    "permitted_for_final_selection": false
+  },
+  "semantic_review_policy": {
+    "algorithmic_metrics_role": "triage_only",
+    "original_text_required": true,
+    "review_stage_winners": true,
+    "review_all_finalists": true
+  },
+  "cumulative_tuning_policy": {
+    "one_parameter_family_per_main_stage": true,
+    "carry_forward_champion": true,
+    "rollback_rejected_change": true,
+    "bounded_interaction_confirmation": true
+  },
+  "research_question": "",
+  "inferential_scope": "exploratory-discovery",
+  "population_and_sampling": "",
+  "route": "",
+  "route_subsets": {},
+  "analysis_unit": "",
+  "diversity_definition": [
+    "lexical",
+    "semantic",
+    "coverage",
+    "stability",
+    "interpretability"
+  ],
+  "minimum_meaningful_theme": {
+    "definition": "",
+    "support_unit": "",
+    "evidence_source": "",
+    "calibration_artifact": ""
+  },
+  "granularity_scope": {
+    "comparison_rule": "",
+    "hierarchy_levels": []
+  },
+  "calibration_plan": {
+    "unjustified_value_token": "pending_local_calibration",
+    "candidate_generation_policy": "adaptive-local-evidence",
+    "stop_rule_required": true,
+    "thresholds": [
+      {
+        "name": "",
+        "status": "pending_local_calibration",
+        "evidence_basis": "",
+        "candidate_generation_rule": "",
+        "stop_rule": "",
+        "artifact": ""
+      }
+    ],
+    "labeled_or_reference_data": "",
+    "uncertainty_method": "",
+    "prohibited_shortcuts": [
+      "paper-parameter-copying",
+      "library-default-as-evidence",
+      "fixed-multiplier-grid",
+      "universal-seed-resample-reviewer-or-sample-count"
+    ]
+  },
+  "validation_groups": [],
+  "validation_holdouts": [],
+  "human_audit_plan": {
+    "reviewer_design": "",
+    "sampling_basis": "precision-required-for-claim",
+    "sample_types": [
+      "representative",
+      "random",
+      "boundary",
+      "nearest-topic-pair",
+      "missing-theme"
+    ]
+  },
+  "embedding_context_policy": "",
+  "duplicate_and_source_policy": "",
+  "chunking_policy": "",
+  "parent_document_id_field": "",
+  "overlap_accounting": "",
+  "aggregation_policy": "",
+  "pre_model_reconnaissance": {
+    "requirement_basis": "assurance_level",
+    "required_by_level": {
+      "exploratory": false,
+      "research": "when_claim_depends_on_progressive_coverage",
+      "publication_release": true
+    },
+    "authorization_by_level": {
+      "exploratory": "user_request",
+      "research": "user_request_unless_scope_changing_ambiguity",
+      "publication_release": "explicit_preview_approval"
+    },
+    "user_theme_mode": "coverage_and_interpretation_anchor",
+    "allow_emergent_themes": true,
+    "reading_plan_artifact": "corpus-reading-plan.json",
+    "reading_ledger_artifact": "corpus-reading-ledger.csv",
+    "reconnaissance_artifact": "theme-reconnaissance.json",
+    "candidate_audit_artifact": "theme-candidate-audit.csv",
+    "authorization_artifact": "modeling-authorization.json",
+    "authorization_id": ""
+  },
+  "lexicon_policy": {
+    "enabled": false,
+    "apply_to": "lexical_text",
+    "bundle_manifest": "lexicon-manifest.json",
+    "candidate_generation_rule": "",
+    "stop_rule": "",
+    "assignment_invariant_required": true,
+    "human_review_required": true
+  },
+  "visualization_policy": {
+    "required": false,
+    "requirement_basis": "assurance_level",
+    "contract_artifact": "visualization-contract.json",
+    "plan_artifact": "visualization-plan.json",
+    "manifest_artifact": "visualization-manifest.json",
+    "validation_command": "python scripts/validate_visualization_bundle.py <study-bundle-directory>",
+    "layer_model": [
+      "structure",
+      "representation",
+      "taxonomy",
+      "governance"
+    ],
+    "shared_document_coordinates_required": true,
+    "topic_minus_one_visible": true
+  },
+  "selection_policy": "pareto",
+  "outlier_role": "diagnostic_guardrail_only",
+  "metric_contract": {
+    "top_k": null,
+    "rbo_p": null,
+    "semantic_redundancy_threshold": null,
+    "coherence_floor": null,
+    "labelability_floor": null,
+    "coverage_floor": null,
+    "stability_floor": null
+  },
+  "paper_transfer_policy": "mechanisms-and-local-tests-not-parameters",
+  "software_and_model_versions": {},
+  "created_at": "",
+  "approved_by": ""
+}

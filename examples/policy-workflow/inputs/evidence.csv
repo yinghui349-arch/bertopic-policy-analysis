@@ -1,0 +1,4 @@
+unit_id,evidence_start,evidence_end,quote,actor,actor_role,instrument,relation,review_status
+u1,0,29,在最低收购价收购期间，储备服务中心负责按规定申请收购贷款。,储备服务中心,implementer,收购贷款,explicit,confirmed
+u2,0,26,粮食监管中心负责组织库存检查，并按要求记录检查结果。,粮食监管中心,supervisor,库存检查,explicit,confirmed
+u3,0,21,有关单位可按规定研究是否提供公共支出补助。,,,公共支出补助,independent,uncertain
