@@ -1,4 +1,4 @@
-# BERTopic Research Studio（中文说明）
+# BERTopic Policy Analysis（中文说明）
 
 > 本文件是供人阅读的完整简体中文对照版。Codex 运行时只以 [SKILL.md](SKILL.md) 为规范入口；如两种语言出现差异，以英文规范为准。命令、路径、字段名、枚举值和文件名均保持原样，便于直接执行和核对。
 
