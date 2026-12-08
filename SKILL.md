@@ -1,5 +1,5 @@
 ---
-name: bertopic-research-studio
+name: bertopic-policy-analysis
 description: Turn policy texts into evidence-linked policy topics, policy actors and policy instruments, with charts and source tables. Use for policy-text analysis, BERTopic studies, original-text audits, or reproducible figures from frozen results.
 ---
 
