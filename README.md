@@ -2,7 +2,7 @@
 
 **给它一批政策文件，读出政策在谈什么、谁来做、用什么办法。**
 
-v1.1.0 支持从原文提出研究问题、试算主题、回查反例，并按证据选择图表。也可以从其他领域语料开始，无需先给出论文题目或主题数。
+v1.2.0 把ZIP整理、结构分段、本地主题试跑、关键词极坐标和语义散点图接入同一自动流程。Agent回读原文后输出有暂名、边界与反例的图文报告。也可从其他领域语料开始，无需先给出论文题目或主题数。
 
 [下载发行版](https://github.com/yinghui349-arch/bertopic-policy-analysis/releases/latest) · [中文说明](SKILL.zh-CN.md)
 
@@ -19,11 +19,11 @@ python -X utf8 -B scripts/run_auto.py examples/auto/corpus.csv --out ../studio-d
 python -X utf8 -B scripts/run_auto.py --verify ../studio-demo
 ```
 
-打开 `../studio-demo/report.html`。演示材料为 [18 条虚构记录](examples/auto/corpus.csv)。换成自己的文件或目录时，另选结果目录。若直接运行脚本，只生成统计、候选问题、可用的机器分簇、复核队列和图表。通过 Agent 调用时，它还会[回读原文并撰写解读](references/auto.md)，用 `check_interpretation.py` 核对引文和来源，再交付单独的 `interpretation.html` 与 `evidence.json`。
+打开 `../studio-demo/report.html`。演示材料为 [18 条虚构记录](examples/auto/corpus.csv)。可把输入换成ZIP、文件或目录，另选结果目录。脚本生成候选簇图、原始快照与复核队列，图中机器暂名明确待核；通过Agent调用时，它还会[回读原文](references/auto.md)并运行`finish_auto.py RUN REVIEW.json --out DELIVERY`，交付命名图谱、`report.html`、`interpretation.html`与证据。研究主线保持整库主题概览。
 
 | 需要的能力 | 准备条件 |
 | --- | --- |
-| 文本与表格 | TXT、MD、DOCX、CSV、TSV、JSON、JSONL、NDJSON。表格每行一条，可用“正文”“文本”或 `text` 等列名，歧义时用 `--text-column` 指定。可附年份、地区或机关。 |
+| 文本与表格 | ZIP、文件夹、TXT、MD、DOCX、CSV、TSV、JSON、JSONL、NDJSON。表格每行一条，可用“正文”“文本”或 `text` 等列名，歧义时用 `--text-column` 指定。ZIP内同编号且唯一配对的TXT/PDF优先使用可读TXT，原件保留定位。 |
 | PDF 与 Excel | 在选定环境执行 `python -m pip install -r requirements-input.txt`。扫描件需要另行 OCR，表格公式不作为原文。 |
 | 离线 BERTopic | 预先安装 `python -m pip install -r requirements-topics.txt`，准备可信的本地 SentenceTransformer 模型并用 `--model` 指定目录。中文默认尝试本地缓存中的 BAAI/bge-small-zh-v1.5。其他语言可指定匹配的编码器和自行核实的分词配置。运行时不会下载模型。 |
 | 只做文字诊断 | 使用 `--no-topics`。模型不可用或样本不足时也会保留文字分析和原因。 |
@@ -31,7 +31,7 @@ python -X utf8 -B scripts/run_auto.py --verify ../studio-demo
 
 ## 如何使用结果
 
-脚本按原文去重并保留来源。条形图标出实际分母，字段一致且各组有足够记录时可生成检索词覆盖热图。每次运行会记录原文、片段、底表、处理提示和文件校验值。报告目录包含输入文本，请与软件源码分开保存。
+脚本按原文去重并保留来源；结构分段保留正文偏移、标题上下文和排除记录，原始正文不改写。拟合成功后保存词权重、局部向量和冻结二维坐标，输出主题散点、关键词极坐标、片段分布、向量相似度及父文本集中度图，配PNG、SVG、底表和复现Notebook。主题数与图中重点主题数分开，未归类点保留，二维坐标不参与聚类。清单明确标注主语料时自动分层，选择依据写入input-manifest.json，也可用`--tiers`指定现有层级。报告包含输入文本，请与软件源码分开保存。旧v1.1结果仍可用`--verify`复验。
 
 自动流程支持探索性描述。两份文件用了相同措辞，承担的职责可能不同。政策规定了行动，也无法单凭条文证明已经执行。资料不足时，报告会说明能支持哪些判断、哪些问题还缺证据。正式建模、独立验证和投稿复现按[研究流程](SKILL.md)另行开展。
 
