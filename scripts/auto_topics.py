@@ -81,10 +81,16 @@ def _tokenizer(has_han, tmp):
     cutter = jieba.Tokenizer()
     cutter.tmp_dir = tmp
     cutter.initialize()
-    return lambda text: [w for w in cutter.cut(text) if len(w) > 1 and w.isalnum()]
+    return lambda text: [w for w in cutter.cut(text) if len(w) > 1 and w.isalnum()
+                         and any(c.isalpha() for c in w)]
 
 
 def _baseline(texts, vectors, seed, settings, tokenizer):
+    # A read-only installed library directory must not become Numba's cache target.
+    if not os.environ.get('NUMBA_CACHE_DIR'):
+        cache=Path(tempfile.gettempdir())/'bertopic-numba'
+        cache.mkdir(parents=True,exist_ok=True)
+        os.environ['NUMBA_CACHE_DIR']=str(cache)
     from bertopic import BERTopic
     from hdbscan import HDBSCAN
     from sklearn.feature_extraction.text import CountVectorizer
@@ -101,7 +107,7 @@ def _baseline(texts, vectors, seed, settings, tokenizer):
     return model, [int(t) for t in labels], strengths
 
 
-def _cluster(units, texts, vectors, settings, diagnostics, has_han):
+def _cluster(units, texts, vectors, settings, diagnostics, has_han, artifact_dir=None):
     import numpy as np
     from sklearn.metrics import adjusted_rand_score
     n = len(units)
@@ -135,12 +141,14 @@ def _cluster(units, texts, vectors, settings, diagnostics, has_han):
                            seed_ari=None, seed_ari_includes_outliers=True)
         if len(active) < 2:
             return _result("skipped", "基线未得到两个可比较的非离群簇。", settings, diagnostics)
-        terms = {str(t): [word for word, score in model.get_topic(t) if word.strip() and score > 0]
-                 for t in active}
+        term_weights = {str(t): [[word,float(score)] for word,score in model.get_topic(t)
+                                if word.strip() and score>0 and math.isfinite(score)] for t in active}
+        terms = {t:[word for word,score in pairs] for t,pairs in term_weights.items()}
         if not all(terms.values()):
             return _result("skipped", "有簇缺少可用的特征词，请检查分词和表示方式。", settings, diagnostics)
         probs = [None if t == -1 or strengths is None or not math.isfinite(strengths[i])
                  else float(strengths[i]) for i, t in enumerate(labels)]
+        repeat = None
         try:
             _, repeat, _ = _baseline(texts, vectors, settings["seeds"][1], settings, tokenizer)
             diagnostics.update(seed_ari=float(adjusted_rand_score(labels, repeat)),
@@ -148,17 +156,28 @@ def _cluster(units, texts, vectors, settings, diagnostics, has_han):
                                repeat_outlier_share=repeat.count(-1) / n)
         except Exception as exc:
             diagnostics["repeat_error"] = type(exc).__name__
+    topic_vectors = {}
+    for t in active:
+        centroid=vectors[np.array(labels)==t].mean(axis=0)
+        norm=np.linalg.norm(centroid)
+        topic_vectors[str(t)]=(centroid/norm).tolist() if norm else []
+    artifacts = {}
+    if artifact_dir is not None:
+        from auto_topic_artifacts import save_artifacts
+        artifacts=save_artifacts(Path(artifact_dir),units,vectors,labels,term_weights,topic_vectors,settings)
     return _result("fitted", "探索性候选簇。随机种子对照不等同于独立验证，含义须回查原文。",
                    settings, diagnostics, assignments=labels, probabilities=probs, terms=terms,
-                   unit_ids=[u["unit_id"] for u in units])
+                   term_weights=term_weights,topic_embeddings=topic_vectors,repeat_assignments=repeat,
+                   artifacts=artifacts,unit_ids=[u["unit_id"] for u in units])
 
 
-def _run(units, model_path=None, embeddings=None):
+def _run(units, model_path=None, embeddings=None, artifact_dir=None):
     settings = {"assurance_level": "exploratory", "method": "BERTopic",
                 "min_unique": 8, "min_parents": 2, "provisional_defaults": True}
     diagnostics = {"n_units": len(units)}
     try:
-        texts = [u["text"].strip() for u in units]
+        texts = [u.get("lexical_text",u["text"]).strip() for u in units]
+        embedding_texts = [u.get("embedding_text",u["text"]).strip() for u in units]
         if (not all(texts) or any(u[k] in (None, "") for u in units for k in ("unit_id", "parent_doc_id"))
                 or len({u["unit_id"] for u in units}) != len(units)):
             return _result("failed", "分析单元缺失正文、来源或唯一编号。", settings, diagnostics)
@@ -183,12 +202,12 @@ def _run(units, model_path=None, embeddings=None):
                                               trust_remote_code=False, device="cpu")
                 limit = encoder.max_seq_length
                 settings["max_seq_length"] = limit
-                lengths = [len(encoder.tokenizer(t, truncation=False)["input_ids"]) for t in texts]
+                lengths = [len(encoder.tokenizer(t, truncation=False)["input_ids"]) for t in embedding_texts]
                 diagnostics["overlong_units"] = sum(length > limit for length in lengths)
                 if diagnostics["overlong_units"]:
                     return _result("skipped", "部分单元超出模型上下文，需按原文位置重新切分。",
                                    settings, diagnostics)
-                embeddings = encoder.encode(texts, normalize_embeddings=True, show_progress_bar=False)
+                embeddings = encoder.encode(embedding_texts, normalize_embeddings=True, show_progress_bar=False)
             else:
                 settings["model_source"] = "precomputed"
             versions = {}
@@ -199,7 +218,7 @@ def _run(units, model_path=None, embeddings=None):
                 except metadata.PackageNotFoundError:
                     pass
             settings["versions"] = versions
-            return _cluster(units, texts, embeddings, settings, diagnostics, has_han)
+            return _cluster(units, texts, embeddings, settings, diagnostics, has_han,artifact_dir)
     except ImportError as exc:
         return _result("skipped", f"建模依赖缺失或不兼容（{exc.name or '导入失败'}），请核对 requirements-topics.txt。",
                        settings, diagnostics)
@@ -208,11 +227,11 @@ def _run(units, model_path=None, embeddings=None):
                        settings, diagnostics)
 
 
-def fit_topics(units: list[dict], model_path: str | None = None) -> dict:
+def fit_topics(units: list[dict], model_path: str | None = None, artifact_dir=None) -> dict:
     """Read a trusted local encoder and fit one provisional topic partition."""
-    return _run(units, model_path=model_path)
+    return _run(units, model_path=model_path,artifact_dir=artifact_dir)
 
 
-def fit_precomputed(units: list[dict], embeddings) -> dict:
+def fit_precomputed(units: list[dict], embeddings,artifact_dir=None) -> dict:
     """Use only when the caller has independently verified row order and vector provenance."""
-    return _run(units, embeddings=embeddings)
+    return _run(units, embeddings=embeddings,artifact_dir=artifact_dir)

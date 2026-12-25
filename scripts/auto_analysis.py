@@ -57,6 +57,24 @@ def prepare(records, issues):
     return docs, units
 
 
+def prepare_policy(records, issues, policy=None):
+    """Keep immutable parents and audit the discovery view separately from raw text."""
+    from auto_preprocess import POLICY, policy_spans, unit_views
+    docs, _ = prepare(records, issues)
+    units, audits = [], []
+    for doc in docs:
+        bounds, audit = policy_spans(doc['text'], policy)
+        doc['route'] = 'long-document' if len(bounds)>1 or len(doc['text'])>240 else 'network-short'
+        audit.update(parent_doc_id=doc['document_id'],source=doc['source'])
+        audits.append(audit)
+        for a,b,heading in bounds:
+            units.append(dict(unit_id=f"{doc['document_id'][:20]}_{a}_{b}",parent_doc_id=doc['document_id'],
+                              start_offset=a,end_offset=b,source=doc['source'],route=doc['route'],
+                              **unit_views(doc['text'],a,b,heading)))
+    return docs,units,dict(policy=dict(POLICY,**(policy or {})),documents=audits,
+                           semantic_verdict_produced=False,raw_text_preserved=True)
+
+
 # These are literal search cues. They never serve as a supervised coding dictionary.
 CUES = {
     "规范表述": ("应当", "必须", "不得", "严禁", "禁止", "允许", "可以", "may not", "shall", "must"),
@@ -136,16 +154,22 @@ def phrases(units, n_docs):
     return selected
 
 
-def corpus_profile(docs, units, issues, records):
+def corpus_profile(docs, units, issues, records, segmentation=None):
     lengths = [len(d["text"]) for d in docs]
     counts = Counter(u["parent_doc_id"] for u in units)
     routes = {d["route"] for d in docs}
-    return dict(records=records, documents=len(docs), units=len(units),
+    result=dict(records=records, documents=len(docs), units=len(units),
                 duplicates=sum(len(d["occurrences"])-1 for d in docs), issues=len(issues),
                 chars=sum(lengths), median_chars=statistics.median(lengths) if lengths else None,
                 longest_chars=max(lengths, default=0), max_units_per_parent=max(counts.values(), default=0),
                 route="mixed" if len(routes) > 1 else next(iter(routes), "none"),
                 dimensions=dimensions(docs), fingerprint=digest(docs))
+    if segmentation is not None:
+        result.update(raw_document_fingerprint=result['fingerprint'],
+                      segmentation_fingerprint=digest(segmentation),
+                      fingerprint_basis='raw_documents_and_unit_views_v2',
+                      fingerprint=digest(dict(documents=docs,segmentation=segmentation,units=units)))
+    return result
 
 
 def questions(profile, cues, strings):
