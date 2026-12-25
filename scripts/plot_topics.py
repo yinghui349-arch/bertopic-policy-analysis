@@ -236,8 +236,12 @@ def document_map(out, assignments, coordinates, catalog, featured, marks, tints,
                         and all(visible[topic] for topic in featured))
     for i, row in enumerate(rows):
         row["in_main_panel"] = bool(in_focus[i]) if use_overview else True
-    fig, ax = plt.subplots(figsize=(11.8, 7.7))
-    fig.subplots_adjust(left=.10, right=.765 if use_overview else .96, top=.94, bottom=.15)
+    shown_span=(max_focus-min_focus) if use_overview else full_span*np.array([1.17,1.19])
+    ratio=float(shown_span[0]/shown_span[1])
+    main_width=float(np.clip(6.16*ratio,3.2,10.0))
+    figure_width=main_width+(3.25 if use_overview else 1.25)
+    fig, ax = plt.subplots(figsize=(figure_width,8.0))
+    ax.set_position([.8/figure_width,.16,main_width/figure_width,.77])
     ax.set_facecolor(palette.get("plot_surface", "#FCFCFE"))
     ax.margins(x=.085, y=.095)
     ax.set_aspect("equal", adjustable="box")
@@ -259,7 +263,7 @@ def document_map(out, assignments, coordinates, catalog, featured, marks, tints,
     if use_overview:
         ax.set_xlim(min_focus[0], max_focus[0])
         ax.set_ylim(min_focus[1], max_focus[1])
-        overview = fig.add_axes([.795, .57, .18, .29])
+        overview = fig.add_axes([(.8+main_width+.35)/figure_width,.58,1.95/figure_width,.29])
         overview.set_facecolor(palette.get("plot_surface", "#FCFCFE"))
         overview.set_title("全域投影", fontsize=10.5, pad=7)
         overview.set_aspect("equal", adjustable="box")
@@ -284,6 +288,7 @@ def document_map(out, assignments, coordinates, catalog, featured, marks, tints,
     map_labels(ax, xy, catalog, featured, marks, tints, rows)
     emit(out, "02_主题聚类散点", fig, rows)
     return {"points": len(rows), "highlighted": featured, "highlighted_points": int(sum(groups == "highlight")),
+            "figure_inches":[figure_width,8.0],"display_extent_aspect_ratio":ratio,
             "main_panel_points": focus_count if use_overview else len(rows),
             "main_panel_bounds": [min_focus.tolist(), max_focus.tolist()] if use_overview else None,
             "main_panel_quantiles_before_padding": focus_quantiles if use_overview else None}
@@ -516,6 +521,8 @@ def args_for_run():
     parser.add_argument("--question", default="overview", choices=QUESTION_VIEWS)
     parser.add_argument("--plan-only", action="store_true")
     parser.add_argument("--notebooks", action="store_true")
+    parser.add_argument("--provisional", action="store_true",
+                        help="Show explicitly uncertain candidate clusters without certifying semantic labels")
     parser.add_argument("--tier")
     parser.add_argument("--group-field", help="Registered single-membership field from document-inventory.csv")
     parser.add_argument("--weight-field", default="valid_chars", help="Nonoverlapping unit weight or unit-count")
@@ -626,12 +633,16 @@ def render(args, archive):
     linked_inventory = has_parents and assigned_docs <= set(inventory)
     if args.tier and (not linked_inventory or any(inventory[doc].get("tier") != args.tier for doc in assigned_docs)):
         raise ValueError(f"Assignments include unverified documents or documents outside tier {args.tier}")
+    provisional = getattr(args,"provisional",False)
     substantive = sorted((key for key, row in catalog.items()
-                          if key != "-1" and row["artifact_status"] == "substantive"),
+                          if key != "-1" and (row["artifact_status"] == "substantive"
+                          or provisional and row["artifact_status"] == "uncertain")),
                          key=lambda key: (-counts[key], key))
-    featured = topic_selection(args.highlight, substantive[:8], catalog, 8) if args.highlight else substantive[:8]
+    confirmed=[key for key in substantive if catalog[key]['artifact_status']=='substantive']
+    default_featured=(confirmed or substantive)[:8]
+    featured = topic_selection(args.highlight, default_featured, catalog, 8) if args.highlight else default_featured
     if any(topic not in substantive for topic in featured):
-        raise ValueError("Highlights must be substantively labeled topics")
+        raise ValueError("Highlights need reviewed substantive labels, or explicit --provisional uncertain candidates")
     candidates = featured[:5] or sorted((key for key in catalog if key != "-1"), key=lambda key: -counts[key])[:5]
     default_trend = candidates + (["-1"] if "-1" in catalog else [])
     trend_topics = topic_selection(args.trend_topic, default_trend, catalog, 6)
@@ -663,6 +674,7 @@ def render(args, archive):
     }
     requested = tuple(dict.fromkeys(args.figures or QUESTION_VIEWS[args.question]))
     plan = {"candidate": args.candidate, "assurance_level": assurance, "route": route,
+            "provisional": provisional,"publication_ready":False if provisional else None,
             "question": args.question, "figures": [
                 {"id": name, "ready": bool(ready[name][0]), "reason": "" if ready[name][0] else ready[name][1]}
                 for name in requested

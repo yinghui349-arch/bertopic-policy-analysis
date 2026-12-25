@@ -4,6 +4,7 @@ from __future__ import annotations
 from html import escape
 from pathlib import Path
 import re
+import base64
 import unicodedata
 
 
@@ -163,7 +164,7 @@ def render(report: dict, out: Path) -> None:
     title = f"语料分析报告 · {name}"
     profile = report["profile"]
     html = [f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title><style>{CSS}</style></head><body><main>
 <header><small>BERTopic Policy Analysis</small><h1>{title}</h1><p>{intro}</p></header><dl class="stats">"""]
@@ -177,6 +178,46 @@ def render(report: dict, out: Path) -> None:
     def heading(text):
         html.append(f"<h2>{text}</h2>")
         md.append(f"## {text}")
+
+    overview=report.get('input_overview')
+    if overview:
+        heading('输入范围与正文单元')
+        text=(f"本次纳入 {overview.get('selected_records',0)} 条正文记录；另有 {overview.get('context_records',0)} 条可读记录"
+              f"保留为其他层级或背景，未混入本轮模型。选择依据：{overview.get('selection_basis','all_readable_records')}。")
+        prep=report.get('preprocessing_overview',{})
+        if prep.get('policy'):
+            text+=f"结构处理记录了 {prep.get('excluded_spans',0)} 处版面/附表候选排除，原始正文和字符位置保留；排除不等于这些材料没有研究价值。"
+        html.append('<p>'+_h(text)+'</p>')
+        md.append(_md(text))
+
+    interpretation=report.get('agent_interpretation')
+    if interpretation:
+        heading('原文复核的主要观察')
+        html.append(f'<p>{_h(interpretation["question"])}</p><p class="note">'
+                    f'登记已读 {interpretation["read_units"]}/{interpretation["total_units"]} 个片段，未作独立人工验证。</p>')
+        for claim in interpretation.get('claims',[]):
+            html.append(f'<article><h3>{_h(claim["statement"])}</h3><p>{_h(claim["boundary"])}</p>'
+                        '<details><summary>查看支持原文与反例</summary>')
+            for side,title in [('support','支持原文'),('counter','反例或边界原文')]:
+                for ref in claim[side][:2]:
+                    html.append(f'<blockquote>{_h(ref["quote"])}</blockquote><small>{title} · {_h(ref["source"])} · '
+                                f'{ref["start"]}–{ref["end"]}</small>')
+            html.append(f'<p class="note">反例核查：{_h(claim["countercheck"])}</p></details></article>')
+            md.extend([f'### {_md(claim["statement"])}',_md(claim['boundary'])])
+        html.append('<p><a href="interpretation.html">完整逐簇边界与解读</a> · <a href="evidence.json">证据明细</a></p>')
+
+    visualization=report.get('topic_visualization',{})
+    if visualization:
+        heading('全库主题图谱 · 探索')
+        html.append(f'<p class="note">{_h(visualization["reason"])}</p>')
+        md.append(_md(visualization['reason']))
+        for figure in visualization.get('figures',[]):
+            path=out/figure['png']
+            data=base64.b64encode(path.read_bytes()).decode('ascii')
+            html.append(f'<figure><img style="display:block;width:100%;height:auto" src="data:image/png;base64,{data}" '
+                        f'alt="{_h(figure["title"])}"><figcaption>{_h(figure["caption"])} '
+                        f'<a href="{_h(figure["svg"])}">SVG</a> · <a href="{_h(figure["data"])}">底表</a></figcaption></figure>')
+            md.extend([f'### {_md(figure["title"])}',f'![{_md(figure["title"])}]({figure["png"]})',_md(figure['caption'])])
 
     if status != "blocked" and report["questions"]:
         heading("研究问题建议")
@@ -220,12 +261,16 @@ def render(report: dict, out: Path) -> None:
     html.append(f'<p>{_h(note)}</p>')
     md.append(_md(note))
     if status != "blocked" and model["status"] == "fitted" and report["topics"]:
-        note = "下表为尚未核验语义的机器簇。−1 表示未归类。每份正文可贡献多个片段，也可涉及多个簇。"
+        reviewed=any('label' in t for t in report['topics'])
+        note = ("下表为经Agent原文抽读后暂名的探索性候选簇，未作独立人工验证。" if reviewed else
+                "下表为尚未核验语义的机器簇。")+"−1 表示未归类。每份正文可贡献多个片段，也可涉及多个簇。"
         html.append(f'<p class="note">{note}</p><div class="scroll"><table><thead><tr>'
-                    '<th>簇编号</th><th>片段数</th><th>涉及正文数</th><th>候选词</th></tr></thead><tbody>')
-        rows = ["| 簇编号 | 片段数 | 涉及正文数 | 候选词 |", "|---|---:|---:|---|"]
+                    '<th>簇编号</th>'+('<th>原文暂名</th>' if reviewed else '')+
+                    '<th>片段数</th><th>涉及正文数</th><th>候选词</th></tr></thead><tbody>')
+        rows = ["| 簇编号 | "+('原文暂名 | ' if reviewed else '')+"片段数 | 涉及正文数 | 候选词 |",
+                "|---|"+('---|' if reviewed else '')+"---:|---:|---|"]
         for t in report["topics"]:
-            cells = [t["topic"], t["count"], t["parents"], "、".join(t["terms"]) or "—"]
+            cells = [t["topic"]]+([t['label']] if reviewed else [])+[t["count"], t["parents"], "、".join(t["terms"]) or "—"]
             html.append("<tr>" + "".join(f"<td>{_h(c)}</td>" for c in cells) + "</tr>")
             rows.append("| " + " | ".join(map(_md, cells)) + " |")
         html.append("</tbody></table></div>")

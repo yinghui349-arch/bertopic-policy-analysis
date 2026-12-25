@@ -98,6 +98,8 @@ def write_delivery(out, args, names, manifest, catalog, assignments, vectors, in
                    trend_topics, coordinates, run):
     plan = manifest["plan"]
     snapshot = f"候选 `{args.candidate}`"
+    if getattr(args,"provisional",False):
+        snapshot += "，探索性候选簇（待核项可见，非正式模型选择）"
     if plan["assurance_level"]:
         snapshot += f"，证据级别 `{plan['assurance_level']}`"
     if args.tier:
@@ -155,6 +157,8 @@ def write_delivery(out, args, names, manifest, catalog, assignments, vectors, in
 
     options = ["--unit-label", args.unit_label, "--weight-field", args.weight_field,
                "--keyword-depth", str(args.keyword_depth)]
+    if getattr(args,"provisional",False):
+        options.append("--provisional")
     if args.tier:
         options.extend(["--tier", args.tier])
     if args.group_field:
