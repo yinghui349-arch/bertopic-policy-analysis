@@ -1,0 +1,3 @@
+# Optional document readers for scripts/run_auto.py
+pypdf>=4
+openpyxl>=3.1

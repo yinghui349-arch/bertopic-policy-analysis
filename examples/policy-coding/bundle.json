@@ -1,0 +1,309 @@
+{
+  "schema_version": "policy-coding/1",
+  "config": {
+    "research_question": "用虚构的能源、卫生与教育条款演示通用政策编码和证据检查。",
+    "task_modes": [
+      "coding",
+      "comparison",
+      "synthesis"
+    ],
+    "codebook": {
+      "version": "example-1",
+      "fields": {
+        "task": {
+          "definition": "要求采取的行动或部署的任务"
+        },
+        "actor": {
+          "definition": "承担行动的主体"
+        },
+        "condition": {
+          "definition": "行动的前置条件、否定或例外"
+        },
+        "goal": {
+          "definition": "行动意图"
+        },
+        "funding": {
+          "definition": "明示的资源安排"
+        },
+        "eligibility": {
+          "definition": "适用对象的资格要求"
+        }
+      },
+      "relations": {
+        "responsible_for": {
+          "definition": "原文明示主体承担行动"
+        },
+        "specifies": {
+          "definition": "双方原文支持专项规则细化同一任务"
+        }
+      }
+    }
+  },
+  "documents": [
+    {
+      "document_id": "energy",
+      "source_path": "energy.txt"
+    },
+    {
+      "document_id": "health",
+      "source_path": "health.txt"
+    },
+    {
+      "document_id": "education-plan",
+      "source_path": "education-plan.txt"
+    },
+    {
+      "document_id": "education-rule",
+      "source_path": "education-rule.txt"
+    }
+  ],
+  "units": [
+    {
+      "unit_id": "u-energy",
+      "document_id": "energy",
+      "start": 0,
+      "end": 30
+    },
+    {
+      "unit_id": "u-health",
+      "document_id": "health",
+      "start": 0,
+      "end": 32
+    },
+    {
+      "unit_id": "u-education-plan",
+      "document_id": "education-plan",
+      "start": 0,
+      "end": 15
+    },
+    {
+      "unit_id": "u-education-rule",
+      "document_id": "education-rule",
+      "start": 0,
+      "end": 33
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "e-energy",
+      "unit_id": "u-energy",
+      "start": 0,
+      "end": 30,
+      "quote": "能源主管部门应审核甲地区项目。未通过验收的项目不得投入运营。"
+    },
+    {
+      "evidence_id": "e-health",
+      "unit_id": "u-health",
+      "start": 0,
+      "end": 32,
+      "quote": "卫生主管部门应提供基层诊疗服务，改善居民获得基本医疗服务的条件。"
+    },
+    {
+      "evidence_id": "e-education-plan",
+      "unit_id": "u-education-plan",
+      "start": 0,
+      "end": 15,
+      "quote": "教育规划提出完善教师培训制度。"
+    },
+    {
+      "evidence_id": "e-education-rule",
+      "unit_id": "u-education-rule",
+      "start": 0,
+      "end": 33,
+      "quote": "为落实教育规划提出的教师培训制度，教育主管部门应每年组织教师培训。"
+    }
+  ],
+  "runs": [
+    {
+      "run_id": "example-human",
+      "method": "human",
+      "reviewer_id": "example-reviewer"
+    }
+  ],
+  "assertions": [
+    {
+      "assertion_id": "a-energy",
+      "unit_id": "u-energy",
+      "field_id": "task",
+      "state": "present",
+      "value": "审核项目",
+      "evidence_ids": [
+        "e-energy"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "example-reviewer",
+      "run_id": "example-human"
+    },
+    {
+      "assertion_id": "a-energy-condition",
+      "unit_id": "u-energy",
+      "field_id": "condition",
+      "state": "present",
+      "value": "未通过验收不得运营",
+      "evidence_ids": [
+        "e-energy"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "example-reviewer",
+      "run_id": "example-human"
+    },
+    {
+      "assertion_id": "a-health-actor",
+      "unit_id": "u-health",
+      "field_id": "actor",
+      "state": "present",
+      "value": "卫生主管部门",
+      "evidence_ids": [
+        "e-health"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "example-reviewer",
+      "run_id": "example-human"
+    },
+    {
+      "assertion_id": "a-health-task",
+      "unit_id": "u-health",
+      "field_id": "task",
+      "state": "present",
+      "value": "提供基层诊疗服务",
+      "evidence_ids": [
+        "e-health"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "example-reviewer",
+      "run_id": "example-human"
+    },
+    {
+      "assertion_id": "a-plan",
+      "unit_id": "u-education-plan",
+      "field_id": "task",
+      "state": "present",
+      "value": "完善教师培训制度",
+      "evidence_ids": [
+        "e-education-plan"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "example-reviewer",
+      "run_id": "example-human"
+    },
+    {
+      "assertion_id": "a-rule",
+      "unit_id": "u-education-rule",
+      "field_id": "task",
+      "state": "present",
+      "value": "每年组织教师培训",
+      "evidence_ids": [
+        "e-education-rule"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "example-reviewer",
+      "run_id": "example-human"
+    },
+    {
+      "assertion_id": "a-hypothesis",
+      "unit_id": "u-health",
+      "field_id": "goal",
+      "state": "present",
+      "value": "可能促进服务公平",
+      "evidence_ids": [
+        "e-health"
+      ],
+      "evidence_basis": "inferred",
+      "review_status": "confirmed",
+      "reviewer_id": "example-reviewer",
+      "run_id": "example-human",
+      "repeat_agreement": 1.0
+    },
+    {
+      "assertion_id": "a-unknown",
+      "unit_id": "u-education-plan",
+      "field_id": "funding",
+      "state": "uncertain",
+      "value": null,
+      "evidence_ids": [],
+      "evidence_basis": "explicit",
+      "review_status": "uncertain",
+      "reviewer_id": "example-reviewer",
+      "run_id": "example-human"
+    },
+    {
+      "assertion_id": "a-na",
+      "unit_id": "u-education-plan",
+      "field_id": "eligibility",
+      "state": "not_applicable",
+      "value": null,
+      "evidence_ids": [],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "example-reviewer",
+      "run_id": "example-human",
+      "rationale": "规划目标陈述，当前编码任务不涉及个人资格。"
+    },
+    {
+      "assertion_id": "a-absent",
+      "unit_id": "u-energy",
+      "field_id": "funding",
+      "state": "not_mentioned",
+      "value": null,
+      "evidence_ids": [],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "example-reviewer",
+      "run_id": "example-human",
+      "coverage_unit_ids": [
+        "u-energy"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "r-health",
+      "relation_type": "responsible_for",
+      "source_id": "a-health-actor",
+      "target_id": "a-health-task",
+      "evidence_ids": [
+        "e-health"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "example-reviewer",
+      "run_id": "example-human"
+    },
+    {
+      "relation_id": "r-education",
+      "relation_type": "specifies",
+      "source_id": "a-plan",
+      "target_id": "a-rule",
+      "evidence_ids": [
+        "e-education-plan",
+        "e-education-rule"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "example-reviewer",
+      "run_id": "example-human"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c-education",
+      "claim_type": "text_description",
+      "statement": "示例专项规则规定每年组织教师培训。",
+      "scope": "仅限这两条虚构教育材料。",
+      "support_ids": [
+        "a-plan",
+        "a-rule",
+        "r-education"
+      ],
+      "limitations": [
+        "合成材料仅测试接口，不证明模型准确性。"
+      ]
+    }
+  ]
+}

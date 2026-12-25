@@ -1,8 +1,14 @@
 # BERTopic Policy Analysis（中文说明）
 
+只提供一批文本或希望无人值守分析时，先走[自动探索](references/auto.md)。脚本负责读入、统计、可用时试拟合与选图，Agent 在同一轮中回读原文、比较备选问题并完成有引文的解释。材料不够时说明能支持的最窄判断或暂缓判断。设计、解释、复核、编码和只出图等有明确目标的请求直接走相应路线。独立试跑不产生正式入选模型，原有研究与正式发布的要求继续有效。
+
 > 本文件是供人阅读的完整简体中文对照版。Codex 运行时只以 [SKILL.md](SKILL.md) 为规范入口；如两种语言出现差异，以英文规范为准。命令、路径、字段名、枚举值和文件名均保持原样，便于直接执行和核对。
 
-给出一批政策原文，可选附政策清单。技能找出主要议题，核对哪些部门发文、实施或监督，再整理贷款、补贴、检查等具体措施，最后交付可回查原文的统计表和图。完整政策分析按[四步流程](references/policy-text-workflow.md)执行。只分析主题、复核旧结果或出图时，按相应入口处理。
+给出政策原文和研究问题，可选附政策清单。先按[任务入口](references/policy-text-workflow.md)选择主题发现、要素关系编码、比较、主线综合、匹配、评价或制图。领域分类、政策层级、时间、单位和分母由研究配置。已有模型和编码先核对来源，不把旧结果当独立金标准。
+
+条款编码与验证见[编码规范](references/policy-coding-and-validation.md)，时期、地区、部门与版本比较及主线提炼见[比较规范](references/policy-comparison-and-synthesis.md)，需求匹配和文本指标评价见[可选模块](references/policy-matching-and-evaluation.md)。四篇研究的可取机制及适用边界见[来源索引](references/policy-method-evidence.md)。编码、匹配或只出图无需先拟合主题，建模审批和专用模型产物仅在对应建模任务适用。
+
+原有主题—主体—工具 CSV 与脚本保持兼容；可配置字段、多标签、多段证据及跨条款关系使用[新示例](examples/policy-coding/bundle.json)和 scripts/validate_policy_bundle.py。结构及引文校验不证明语义正确；重复评分稳定性不等于人工准确性；文本分数不等于实际效果；SHAP 属于预测解释。全库定量编码须独立验证。
 
 适用于用户请求 BERTopic 调优、主题建模调参、主题多样性评估、主题语义解释、短文本或长文档主题建模、模型比较、主题稳定性或谱系、同义词、停用词、自定义/领域词典、研究可视化或可复现 BERTopic 报告的场景。
 
@@ -45,7 +51,7 @@
 | `long-document` | 单元包含多个主题、超出有效上下文长度，或需要从章节解释到文档 | `references/long-document.md` |
 | `mixed` | 两种条件同时出现 | 阅读两个路线参考文档，并保留各路线专属证据 |
 
-对每项建模或比较任务，完整阅读 `references/semantic-review-and-cumulative-tuning.md`。同时阅读：
+对每项主题建模或主题模型比较任务，完整阅读 `references/semantic-review-and-cumulative-tuning.md`。同时阅读：
 
 - `references/diversity-evaluation.md`，用于诊断和合格比较；
 - `references/study-contract-and-reporting.md`，用于各保证级别的产物；
@@ -190,13 +196,13 @@ Pareto 输出和相对当前最优模型的差值都不能使模型自动晋级�
 
 ## 按保证级别交付
 
-始终校验研究包：
+主题拟合或模型比较时校验研究包：
 
 ```text
 python scripts/validate_study_bundle.py <study-bundle-directory>
 ```
 
-对于投稿/发布，还要校验完整的主题侦察和可视化包：
+对于投稿/发布级主题建模，还要校验完整的主题侦察和可视化包：
 
 ```text
 python scripts/validate_theme_reconnaissance.py <study-bundle-directory> --require-approval

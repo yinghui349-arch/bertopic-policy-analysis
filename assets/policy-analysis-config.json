@@ -1,0 +1,9 @@
+{
+  "research_question": "",
+  "task_modes": ["coding"],
+  "scope": {"jurisdictions": [], "start": "", "end": "", "date_basis": "", "inclusion_rule": ""},
+  "codebook": {"version": "", "fields": {}, "relations": {}},
+  "analysis_unit": "",
+  "counting_unit": "document",
+  "validation": {"reference_data": "", "grouping_fields": [], "calibration_stop_rule": "", "accuracy_is_separate_from_repeatability": true}
+}
