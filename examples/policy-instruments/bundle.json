@@ -1,0 +1,1385 @@
+{
+  "schema_version": "policy-coding/1",
+  "config": {
+    "research_question": "政策工具如何配置、服务目标并在不同主题与时期呈现差异？",
+    "task_modes": [
+      "coding",
+      "comparison",
+      "synthesis"
+    ],
+    "codebook": {
+      "version": "general-policy-tools-1",
+      "fields": {
+        "instrument": {
+          "definition": "政府为实现政策意图实际部署的干预手段",
+          "labels": [
+            "funding",
+            "technology",
+            "infrastructure",
+            "regulation",
+            "planning",
+            "finance",
+            "price",
+            "organization",
+            "procurement",
+            "demand"
+          ]
+        },
+        "goal": {
+          "definition": "原文明示的政策意图；与工具分开",
+          "labels": [
+            "供给保障",
+            "质量效率",
+            "创新发展",
+            "风险防控",
+            "绿色发展",
+            "责任落实",
+            "公平可及",
+            "市场稳定"
+          ]
+        },
+        "actor": {
+          "definition": "条款中的行动责任主体"
+        },
+        "stage": {
+          "definition": "具体措施作用的治理环节"
+        },
+        "target": {
+          "definition": "措施面向的支持或约束对象"
+        }
+      },
+      "relations": {
+        "serves": {
+          "definition": "原文明示工具服务目标"
+        },
+        "uses": {
+          "definition": "原文明示主体部署或执行工具"
+        },
+        "located_at": {
+          "definition": "原文明示工具作用于该环节"
+        },
+        "targets": {
+          "definition": "原文明示工具面向该对象"
+        }
+      }
+    },
+    "instrument_atlas": {
+      "tools": {
+        "funding": {
+          "label": "财政投入与补贴",
+          "family": "供给型",
+          "decision": "直接提供资金或补贴；税收减免另归金融税收，避免重复一项行动"
+        },
+        "technology": {
+          "label": "科技与人才支持",
+          "family": "供给型",
+          "decision": "提供科研、人才或培训支持；仅提出创新目标不计"
+        },
+        "infrastructure": {
+          "label": "基础设施与公共服务",
+          "family": "供给型",
+          "decision": "提供公共设施或服务；建设目标与具体供给安排分开"
+        },
+        "regulation": {
+          "label": "法规标准与监督",
+          "family": "环境型",
+          "decision": "规定标准、监督、检查或处罚；仅引用法规名称不计"
+        },
+        "planning": {
+          "label": "规划责任与考核",
+          "family": "环境型",
+          "decision": "规定计划任务、责任分解或考核；一般愿景不计"
+        },
+        "finance": {
+          "label": "金融税收与风险安排",
+          "family": "环境型",
+          "decision": "明确贷款、税收、保险或风险分担；价格计价依据不等于价格调控"
+        },
+        "price": {
+          "label": "价格与市场调控",
+          "family": "环境型",
+          "decision": "明确价格形成、干预或调节；仅提到价格风险不计"
+        },
+        "organization": {
+          "label": "产业组织与经营引导",
+          "family": "环境型",
+          "decision": "明确经营组织、准入或组织方式；主体名称不等于组织手段"
+        },
+        "procurement": {
+          "label": "政府购买与采购",
+          "family": "需求型",
+          "decision": "政府作为购买方形成需求；一般财政补助不计采购"
+        },
+        "demand": {
+          "label": "消费与贸易引导",
+          "family": "需求型",
+          "decision": "以消费、贸易或产品应用安排影响需求；外贸背景描述不计"
+        }
+      },
+      "period_order": [
+        "前期",
+        "后期"
+      ],
+      "taxonomy_status": "study_adaptable_starting_framework"
+    }
+  },
+  "documents": [
+    {
+      "document_id": "d0",
+      "source_path": "d0.txt",
+      "period": "前期",
+      "topic": "生产保障"
+    },
+    {
+      "document_id": "d1",
+      "source_path": "d1.txt",
+      "period": "前期",
+      "topic": "市场治理"
+    },
+    {
+      "document_id": "d2",
+      "source_path": "d2.txt",
+      "period": "前期",
+      "topic": "公共服务"
+    },
+    {
+      "document_id": "d3",
+      "source_path": "d3.txt",
+      "period": "后期",
+      "topic": "生产保障"
+    },
+    {
+      "document_id": "d4",
+      "source_path": "d4.txt",
+      "period": "后期",
+      "topic": "市场治理"
+    },
+    {
+      "document_id": "d5",
+      "source_path": "d5.txt",
+      "period": "后期",
+      "topic": "公共服务"
+    }
+  ],
+  "units": [
+    {
+      "unit_id": "u0",
+      "document_id": "d0",
+      "start": 0,
+      "end": 64
+    },
+    {
+      "unit_id": "u1",
+      "document_id": "d1",
+      "start": 0,
+      "end": 66
+    },
+    {
+      "unit_id": "u2",
+      "document_id": "d2",
+      "start": 0,
+      "end": 66
+    },
+    {
+      "unit_id": "u3",
+      "document_id": "d3",
+      "start": 0,
+      "end": 66
+    },
+    {
+      "unit_id": "u4",
+      "document_id": "d4",
+      "start": 0,
+      "end": 64
+    },
+    {
+      "unit_id": "u5",
+      "document_id": "d5",
+      "start": 0,
+      "end": 66
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "e0",
+      "unit_id": "u0",
+      "start": 0,
+      "end": 64,
+      "quote": "（合成示例0，非真实政策）农业部门为实现供给保障，面向农户在生产环节实施财政投入与补贴与规划责任与考核，并明确承担相应实施职责。"
+    },
+    {
+      "evidence_id": "e1",
+      "unit_id": "u1",
+      "start": 0,
+      "end": 66,
+      "quote": "（合成示例1，非真实政策）财政部门为实现质量效率，面向企业在流通环节实施科技与人才支持与金融税收与风险安排，并明确承担相应实施职责。"
+    },
+    {
+      "evidence_id": "e2",
+      "unit_id": "u2",
+      "start": 0,
+      "end": 66,
+      "quote": "（合成示例2，非真实政策）农业部门为实现创新发展，面向农户在消费环节实施基础设施与公共服务与价格与市场调控，并明确承担相应实施职责。"
+    },
+    {
+      "evidence_id": "e3",
+      "unit_id": "u3",
+      "start": 0,
+      "end": 66,
+      "quote": "（合成示例3，非真实政策）财政部门为实现供给保障，面向企业在生产环节实施法规标准与监督与产业组织与经营引导，并明确承担相应实施职责。"
+    },
+    {
+      "evidence_id": "e4",
+      "unit_id": "u4",
+      "start": 0,
+      "end": 64,
+      "quote": "（合成示例4，非真实政策）农业部门为实现质量效率，面向农户在流通环节实施规划责任与考核与政府购买与采购，并明确承担相应实施职责。"
+    },
+    {
+      "evidence_id": "e5",
+      "unit_id": "u5",
+      "start": 0,
+      "end": 66,
+      "quote": "（合成示例5，非真实政策）财政部门为实现创新发展，面向企业在消费环节实施金融税收与风险安排与消费与贸易引导，并明确承担相应实施职责。"
+    }
+  ],
+  "runs": [
+    {
+      "run_id": "fixture",
+      "method": "rule",
+      "rule_version": "synthetic-fixture-1"
+    }
+  ],
+  "assertions": [
+    {
+      "assertion_id": "u0-instrument-0",
+      "unit_id": "u0",
+      "field_id": "instrument",
+      "state": "present",
+      "value": "funding",
+      "evidence_ids": [
+        "e0"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u0-instrument-1",
+      "unit_id": "u0",
+      "field_id": "instrument",
+      "state": "present",
+      "value": "planning",
+      "evidence_ids": [
+        "e0"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u0-goal-0",
+      "unit_id": "u0",
+      "field_id": "goal",
+      "state": "present",
+      "value": "供给保障",
+      "evidence_ids": [
+        "e0"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u0-actor-0",
+      "unit_id": "u0",
+      "field_id": "actor",
+      "state": "present",
+      "value": "农业部门",
+      "evidence_ids": [
+        "e0"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u0-stage-0",
+      "unit_id": "u0",
+      "field_id": "stage",
+      "state": "present",
+      "value": "生产",
+      "evidence_ids": [
+        "e0"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u0-target-0",
+      "unit_id": "u0",
+      "field_id": "target",
+      "state": "present",
+      "value": "农户",
+      "evidence_ids": [
+        "e0"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u1-instrument-0",
+      "unit_id": "u1",
+      "field_id": "instrument",
+      "state": "present",
+      "value": "technology",
+      "evidence_ids": [
+        "e1"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u1-instrument-1",
+      "unit_id": "u1",
+      "field_id": "instrument",
+      "state": "present",
+      "value": "finance",
+      "evidence_ids": [
+        "e1"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u1-goal-0",
+      "unit_id": "u1",
+      "field_id": "goal",
+      "state": "present",
+      "value": "质量效率",
+      "evidence_ids": [
+        "e1"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u1-actor-0",
+      "unit_id": "u1",
+      "field_id": "actor",
+      "state": "present",
+      "value": "财政部门",
+      "evidence_ids": [
+        "e1"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u1-stage-0",
+      "unit_id": "u1",
+      "field_id": "stage",
+      "state": "present",
+      "value": "流通",
+      "evidence_ids": [
+        "e1"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u1-target-0",
+      "unit_id": "u1",
+      "field_id": "target",
+      "state": "present",
+      "value": "企业",
+      "evidence_ids": [
+        "e1"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u2-instrument-0",
+      "unit_id": "u2",
+      "field_id": "instrument",
+      "state": "present",
+      "value": "infrastructure",
+      "evidence_ids": [
+        "e2"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u2-instrument-1",
+      "unit_id": "u2",
+      "field_id": "instrument",
+      "state": "present",
+      "value": "price",
+      "evidence_ids": [
+        "e2"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u2-goal-0",
+      "unit_id": "u2",
+      "field_id": "goal",
+      "state": "present",
+      "value": "创新发展",
+      "evidence_ids": [
+        "e2"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u2-actor-0",
+      "unit_id": "u2",
+      "field_id": "actor",
+      "state": "present",
+      "value": "农业部门",
+      "evidence_ids": [
+        "e2"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u2-stage-0",
+      "unit_id": "u2",
+      "field_id": "stage",
+      "state": "present",
+      "value": "消费",
+      "evidence_ids": [
+        "e2"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u2-target-0",
+      "unit_id": "u2",
+      "field_id": "target",
+      "state": "present",
+      "value": "农户",
+      "evidence_ids": [
+        "e2"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u3-instrument-0",
+      "unit_id": "u3",
+      "field_id": "instrument",
+      "state": "present",
+      "value": "regulation",
+      "evidence_ids": [
+        "e3"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u3-instrument-1",
+      "unit_id": "u3",
+      "field_id": "instrument",
+      "state": "present",
+      "value": "organization",
+      "evidence_ids": [
+        "e3"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u3-goal-0",
+      "unit_id": "u3",
+      "field_id": "goal",
+      "state": "present",
+      "value": "供给保障",
+      "evidence_ids": [
+        "e3"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u3-actor-0",
+      "unit_id": "u3",
+      "field_id": "actor",
+      "state": "present",
+      "value": "财政部门",
+      "evidence_ids": [
+        "e3"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u3-stage-0",
+      "unit_id": "u3",
+      "field_id": "stage",
+      "state": "present",
+      "value": "生产",
+      "evidence_ids": [
+        "e3"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u3-target-0",
+      "unit_id": "u3",
+      "field_id": "target",
+      "state": "present",
+      "value": "企业",
+      "evidence_ids": [
+        "e3"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u4-instrument-0",
+      "unit_id": "u4",
+      "field_id": "instrument",
+      "state": "present",
+      "value": "planning",
+      "evidence_ids": [
+        "e4"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u4-instrument-1",
+      "unit_id": "u4",
+      "field_id": "instrument",
+      "state": "present",
+      "value": "procurement",
+      "evidence_ids": [
+        "e4"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u4-goal-0",
+      "unit_id": "u4",
+      "field_id": "goal",
+      "state": "present",
+      "value": "质量效率",
+      "evidence_ids": [
+        "e4"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u4-actor-0",
+      "unit_id": "u4",
+      "field_id": "actor",
+      "state": "present",
+      "value": "农业部门",
+      "evidence_ids": [
+        "e4"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u4-stage-0",
+      "unit_id": "u4",
+      "field_id": "stage",
+      "state": "present",
+      "value": "流通",
+      "evidence_ids": [
+        "e4"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u4-target-0",
+      "unit_id": "u4",
+      "field_id": "target",
+      "state": "present",
+      "value": "农户",
+      "evidence_ids": [
+        "e4"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u5-instrument-0",
+      "unit_id": "u5",
+      "field_id": "instrument",
+      "state": "present",
+      "value": "finance",
+      "evidence_ids": [
+        "e5"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u5-instrument-1",
+      "unit_id": "u5",
+      "field_id": "instrument",
+      "state": "present",
+      "value": "demand",
+      "evidence_ids": [
+        "e5"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u5-goal-0",
+      "unit_id": "u5",
+      "field_id": "goal",
+      "state": "present",
+      "value": "创新发展",
+      "evidence_ids": [
+        "e5"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u5-actor-0",
+      "unit_id": "u5",
+      "field_id": "actor",
+      "state": "present",
+      "value": "财政部门",
+      "evidence_ids": [
+        "e5"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u5-stage-0",
+      "unit_id": "u5",
+      "field_id": "stage",
+      "state": "present",
+      "value": "消费",
+      "evidence_ids": [
+        "e5"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "assertion_id": "u5-target-0",
+      "unit_id": "u5",
+      "field_id": "target",
+      "state": "present",
+      "value": "企业",
+      "evidence_ids": [
+        "e5"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "u0-serves-0",
+      "relation_type": "serves",
+      "source_id": "u0-instrument-0",
+      "target_id": "u0-goal-0",
+      "evidence_ids": [
+        "e0"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u0-uses-0",
+      "relation_type": "uses",
+      "source_id": "u0-actor-0",
+      "target_id": "u0-instrument-0",
+      "evidence_ids": [
+        "e0"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u0-located_at-0",
+      "relation_type": "located_at",
+      "source_id": "u0-instrument-0",
+      "target_id": "u0-stage-0",
+      "evidence_ids": [
+        "e0"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u0-targets-0",
+      "relation_type": "targets",
+      "source_id": "u0-instrument-0",
+      "target_id": "u0-target-0",
+      "evidence_ids": [
+        "e0"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u0-serves-1",
+      "relation_type": "serves",
+      "source_id": "u0-instrument-1",
+      "target_id": "u0-goal-0",
+      "evidence_ids": [
+        "e0"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u0-uses-1",
+      "relation_type": "uses",
+      "source_id": "u0-actor-0",
+      "target_id": "u0-instrument-1",
+      "evidence_ids": [
+        "e0"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u0-located_at-1",
+      "relation_type": "located_at",
+      "source_id": "u0-instrument-1",
+      "target_id": "u0-stage-0",
+      "evidence_ids": [
+        "e0"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u0-targets-1",
+      "relation_type": "targets",
+      "source_id": "u0-instrument-1",
+      "target_id": "u0-target-0",
+      "evidence_ids": [
+        "e0"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u1-serves-0",
+      "relation_type": "serves",
+      "source_id": "u1-instrument-0",
+      "target_id": "u1-goal-0",
+      "evidence_ids": [
+        "e1"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u1-uses-0",
+      "relation_type": "uses",
+      "source_id": "u1-actor-0",
+      "target_id": "u1-instrument-0",
+      "evidence_ids": [
+        "e1"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u1-located_at-0",
+      "relation_type": "located_at",
+      "source_id": "u1-instrument-0",
+      "target_id": "u1-stage-0",
+      "evidence_ids": [
+        "e1"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u1-targets-0",
+      "relation_type": "targets",
+      "source_id": "u1-instrument-0",
+      "target_id": "u1-target-0",
+      "evidence_ids": [
+        "e1"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u1-serves-1",
+      "relation_type": "serves",
+      "source_id": "u1-instrument-1",
+      "target_id": "u1-goal-0",
+      "evidence_ids": [
+        "e1"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u1-uses-1",
+      "relation_type": "uses",
+      "source_id": "u1-actor-0",
+      "target_id": "u1-instrument-1",
+      "evidence_ids": [
+        "e1"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u1-located_at-1",
+      "relation_type": "located_at",
+      "source_id": "u1-instrument-1",
+      "target_id": "u1-stage-0",
+      "evidence_ids": [
+        "e1"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u1-targets-1",
+      "relation_type": "targets",
+      "source_id": "u1-instrument-1",
+      "target_id": "u1-target-0",
+      "evidence_ids": [
+        "e1"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u2-serves-0",
+      "relation_type": "serves",
+      "source_id": "u2-instrument-0",
+      "target_id": "u2-goal-0",
+      "evidence_ids": [
+        "e2"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u2-uses-0",
+      "relation_type": "uses",
+      "source_id": "u2-actor-0",
+      "target_id": "u2-instrument-0",
+      "evidence_ids": [
+        "e2"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u2-located_at-0",
+      "relation_type": "located_at",
+      "source_id": "u2-instrument-0",
+      "target_id": "u2-stage-0",
+      "evidence_ids": [
+        "e2"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u2-targets-0",
+      "relation_type": "targets",
+      "source_id": "u2-instrument-0",
+      "target_id": "u2-target-0",
+      "evidence_ids": [
+        "e2"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u2-serves-1",
+      "relation_type": "serves",
+      "source_id": "u2-instrument-1",
+      "target_id": "u2-goal-0",
+      "evidence_ids": [
+        "e2"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u2-uses-1",
+      "relation_type": "uses",
+      "source_id": "u2-actor-0",
+      "target_id": "u2-instrument-1",
+      "evidence_ids": [
+        "e2"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u2-located_at-1",
+      "relation_type": "located_at",
+      "source_id": "u2-instrument-1",
+      "target_id": "u2-stage-0",
+      "evidence_ids": [
+        "e2"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u2-targets-1",
+      "relation_type": "targets",
+      "source_id": "u2-instrument-1",
+      "target_id": "u2-target-0",
+      "evidence_ids": [
+        "e2"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u3-serves-0",
+      "relation_type": "serves",
+      "source_id": "u3-instrument-0",
+      "target_id": "u3-goal-0",
+      "evidence_ids": [
+        "e3"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u3-uses-0",
+      "relation_type": "uses",
+      "source_id": "u3-actor-0",
+      "target_id": "u3-instrument-0",
+      "evidence_ids": [
+        "e3"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u3-located_at-0",
+      "relation_type": "located_at",
+      "source_id": "u3-instrument-0",
+      "target_id": "u3-stage-0",
+      "evidence_ids": [
+        "e3"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u3-targets-0",
+      "relation_type": "targets",
+      "source_id": "u3-instrument-0",
+      "target_id": "u3-target-0",
+      "evidence_ids": [
+        "e3"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u3-serves-1",
+      "relation_type": "serves",
+      "source_id": "u3-instrument-1",
+      "target_id": "u3-goal-0",
+      "evidence_ids": [
+        "e3"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u3-uses-1",
+      "relation_type": "uses",
+      "source_id": "u3-actor-0",
+      "target_id": "u3-instrument-1",
+      "evidence_ids": [
+        "e3"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u3-located_at-1",
+      "relation_type": "located_at",
+      "source_id": "u3-instrument-1",
+      "target_id": "u3-stage-0",
+      "evidence_ids": [
+        "e3"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u3-targets-1",
+      "relation_type": "targets",
+      "source_id": "u3-instrument-1",
+      "target_id": "u3-target-0",
+      "evidence_ids": [
+        "e3"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u4-serves-0",
+      "relation_type": "serves",
+      "source_id": "u4-instrument-0",
+      "target_id": "u4-goal-0",
+      "evidence_ids": [
+        "e4"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u4-uses-0",
+      "relation_type": "uses",
+      "source_id": "u4-actor-0",
+      "target_id": "u4-instrument-0",
+      "evidence_ids": [
+        "e4"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u4-located_at-0",
+      "relation_type": "located_at",
+      "source_id": "u4-instrument-0",
+      "target_id": "u4-stage-0",
+      "evidence_ids": [
+        "e4"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u4-targets-0",
+      "relation_type": "targets",
+      "source_id": "u4-instrument-0",
+      "target_id": "u4-target-0",
+      "evidence_ids": [
+        "e4"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u4-serves-1",
+      "relation_type": "serves",
+      "source_id": "u4-instrument-1",
+      "target_id": "u4-goal-0",
+      "evidence_ids": [
+        "e4"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u4-uses-1",
+      "relation_type": "uses",
+      "source_id": "u4-actor-0",
+      "target_id": "u4-instrument-1",
+      "evidence_ids": [
+        "e4"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u4-located_at-1",
+      "relation_type": "located_at",
+      "source_id": "u4-instrument-1",
+      "target_id": "u4-stage-0",
+      "evidence_ids": [
+        "e4"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u4-targets-1",
+      "relation_type": "targets",
+      "source_id": "u4-instrument-1",
+      "target_id": "u4-target-0",
+      "evidence_ids": [
+        "e4"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u5-serves-0",
+      "relation_type": "serves",
+      "source_id": "u5-instrument-0",
+      "target_id": "u5-goal-0",
+      "evidence_ids": [
+        "e5"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u5-uses-0",
+      "relation_type": "uses",
+      "source_id": "u5-actor-0",
+      "target_id": "u5-instrument-0",
+      "evidence_ids": [
+        "e5"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u5-located_at-0",
+      "relation_type": "located_at",
+      "source_id": "u5-instrument-0",
+      "target_id": "u5-stage-0",
+      "evidence_ids": [
+        "e5"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u5-targets-0",
+      "relation_type": "targets",
+      "source_id": "u5-instrument-0",
+      "target_id": "u5-target-0",
+      "evidence_ids": [
+        "e5"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u5-serves-1",
+      "relation_type": "serves",
+      "source_id": "u5-instrument-1",
+      "target_id": "u5-goal-0",
+      "evidence_ids": [
+        "e5"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u5-uses-1",
+      "relation_type": "uses",
+      "source_id": "u5-actor-0",
+      "target_id": "u5-instrument-1",
+      "evidence_ids": [
+        "e5"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u5-located_at-1",
+      "relation_type": "located_at",
+      "source_id": "u5-instrument-1",
+      "target_id": "u5-stage-0",
+      "evidence_ids": [
+        "e5"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    },
+    {
+      "relation_id": "u5-targets-1",
+      "relation_type": "targets",
+      "source_id": "u5-instrument-1",
+      "target_id": "u5-target-0",
+      "evidence_ids": [
+        "e5"
+      ],
+      "evidence_basis": "explicit",
+      "review_status": "confirmed",
+      "reviewer_id": "synthetic-fixture",
+      "run_id": "fixture"
+    }
+  ]
+}

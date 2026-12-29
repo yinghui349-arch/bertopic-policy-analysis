@@ -1,13 +1,25 @@
 ---
 name: bertopic-policy-analysis
-description: Explore raw text or policy archives unattended, including when no research question is supplied. Preserve source evidence, build structural text units, fit a local BERTopic pilot, render semantic maps and weighted keyword panels, review original passages, and deliver an illustrated corpus overview with evidence-linked interpretation.
+description: Analyze policy texts through evidence-linked policy instrument coding, goals, actors, governance stages and targets. Produce multi-angle instrument figures and auditable interpretation alongside BERTopic topic discovery, with local source preservation and configurable taxonomies.
 ---
 
 # BERTopic Policy Analysis
 
+## Policy-first delivery (v1.3.0)
+
+This skill primarily serves policy texts. For a policy corpus, use
+[the instrument atlas workflow](references/policy-instrument-atlas.md) and
+`scripts/run_policy.py` as the default entry. Complete per-unit semantic coding,
+verified statistics, available instrument figures, and original-text interpretation
+in the same Agent task. Do not stop at generated coding tasks. Preserve the
+whole-corpus topic overview alongside the tool atlas when a broad analysis was
+requested. A tool-only task does not require fitting topics. Taxonomies are
+study-configurable; the grain preset is optional. Do not replace instrument
+analysis with keyword counts, topic graphics, or actor co-occurrence.
+
 ## Start from the requested outcome
 
-For **raw files without a question**, requests for autonomous analysis, or a
+For non-policy **raw files without a question**, requests for autonomous analysis, or a
 folder dropped into the conversation for exploration, start with
 [unattended exploration](references/auto.md). Use the bundled runner and
 complete the agent review and `scripts/finish_auto.py` in the same session.

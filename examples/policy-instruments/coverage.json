@@ -1,0 +1,107 @@
+{
+  "scope": "full_registered_units",
+  "reviews": [
+    {
+      "unit_id": "u0",
+      "reviewer_id": "synthetic-fixture",
+      "reviewed_fields": [
+        "instrument",
+        "goal",
+        "actor",
+        "stage",
+        "target"
+      ],
+      "reviewed_relations": [
+        "serves",
+        "uses",
+        "located_at",
+        "targets"
+      ]
+    },
+    {
+      "unit_id": "u1",
+      "reviewer_id": "synthetic-fixture",
+      "reviewed_fields": [
+        "instrument",
+        "goal",
+        "actor",
+        "stage",
+        "target"
+      ],
+      "reviewed_relations": [
+        "serves",
+        "uses",
+        "located_at",
+        "targets"
+      ]
+    },
+    {
+      "unit_id": "u2",
+      "reviewer_id": "synthetic-fixture",
+      "reviewed_fields": [
+        "instrument",
+        "goal",
+        "actor",
+        "stage",
+        "target"
+      ],
+      "reviewed_relations": [
+        "serves",
+        "uses",
+        "located_at",
+        "targets"
+      ]
+    },
+    {
+      "unit_id": "u3",
+      "reviewer_id": "synthetic-fixture",
+      "reviewed_fields": [
+        "instrument",
+        "goal",
+        "actor",
+        "stage",
+        "target"
+      ],
+      "reviewed_relations": [
+        "serves",
+        "uses",
+        "located_at",
+        "targets"
+      ]
+    },
+    {
+      "unit_id": "u4",
+      "reviewer_id": "synthetic-fixture",
+      "reviewed_fields": [
+        "instrument",
+        "goal",
+        "actor",
+        "stage",
+        "target"
+      ],
+      "reviewed_relations": [
+        "serves",
+        "uses",
+        "located_at",
+        "targets"
+      ]
+    },
+    {
+      "unit_id": "u5",
+      "reviewer_id": "synthetic-fixture",
+      "reviewed_fields": [
+        "instrument",
+        "goal",
+        "actor",
+        "stage",
+        "target"
+      ],
+      "reviewed_relations": [
+        "serves",
+        "uses",
+        "located_at",
+        "targets"
+      ]
+    }
+  ]
+}

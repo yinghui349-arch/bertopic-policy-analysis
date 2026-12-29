@@ -1,5 +1,5 @@
 interface:
   display_name: "BERTopic Policy Analysis"
-  short_description: "从原文自主选择研究问题、分析主题与政策行动、生成可回查的报告和图表"
+  short_description: "面向政策文本，分析政策工具、目标与职责，以多角度图表和原文证据解读配置差异"
   brand_color: "#665078"
-  default_prompt: "用 $bertopic-policy-analysis 自主分析这批政策。请选择材料能回答的问题，核对主题、职责与措施，提供图表、原文依据、反例和局限。"
+  default_prompt: "用 $bertopic-policy-analysis 自主分析这批政策。请完成主题概览及政策工具的多角度图谱，分析结构、目标指向、时期变化、组合和主体分工，附底表、原文依据、反例与局限。"

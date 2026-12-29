@@ -2,6 +2,8 @@
 
 **给它一批政策文件，读出政策在谈什么、谁来做、用什么办法。**
 
+v1.3.0 新增政策工具多角度分析闭环：逐单元编码、文件去重统计、11种图表视角、明示目标服务关系、阶段差值、冻结证据及原文解读。默认面向政策语料，分类可配置，提供可替换的粮食政策预设。详见[政策工具图谱](references/policy-instrument-atlas.md)。
+
 v1.2.0 把ZIP整理、结构分段、本地主题试跑、关键词极坐标和语义散点图接入同一自动流程。Agent回读原文后输出有暂名、边界与反例的图文报告。也可从其他领域语料开始，无需先给出论文题目或主题数。
 
 [下载发行版](https://github.com/yinghui349-arch/bertopic-policy-analysis/releases/latest) · [中文说明](SKILL.zh-CN.md)
@@ -9,6 +11,27 @@ v1.2.0 把ZIP整理、结构分段、本地主题试跑、关键词极坐标和�
 > 用 $bertopic-policy-analysis 无人值守分析这个文件夹。请自主选题并完成分析，给出原文解读、反例、图表、底表和暂时不能判断的事项。
 
 使用支持本地技能的 Agent 时，将解压后的 `bertopic-policy-analysis` 文件夹放在项目的 `.agents/skills/` 中，确认 `SKILL.md` 位于技能目录第一层。使用上面的提示并附文件路径即可。已有问题、清单或模型时也可以直接提供。
+
+## 政策工具入口（v1.3.0）
+
+```text
+python -X utf8 -B scripts/run_policy.py INPUT --out RUN
+python -X utf8 -B scripts/policy_tools.py build RUN/coding/bundle.json --coverage RUN/coding/coverage.json --out ATLAS
+python -X utf8 -B scripts/policy_tools.py interpret ATLAS REVIEW.json --out DELIVERY
+python -X utf8 -B scripts/policy_tools.py verify DELIVERY
+```
+
+由运行技能的Agent在prepare与build之间阅读并编码所有登记单元，生成原文证据和关系；在build与interpret之间完成逐视角解读。脚本不将字串匹配伪装为语义编码。缺少元数据的图保留阻塞原因。原有主题产物格式与run_auto.py版本1.2继续兼容，skill发行版本为1.3.0。
+
+离线合成示例（无需模型）：
+
+```text
+python -X utf8 -B scripts/policy_tools.py build examples/policy-instruments/bundle.json --coverage examples/policy-instruments/coverage.json --out DEMO
+python -X utf8 -B scripts/policy_tools.py verify DEMO
+python -X utf8 -B scripts/test_policy_tools.py
+```
+
+安装绘图依赖：`python -m pip install -r requirements-instruments.txt`。示例只验证功能和统计口径，不能证明真实政策编码准确性。规范见上述图谱参考。
 
 ## 试跑
 

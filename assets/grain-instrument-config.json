@@ -1,0 +1,122 @@
+{
+  "research_question": "政策工具如何配置、服务目标并在不同主题与时期呈现差异？",
+  "task_modes": [
+    "coding",
+    "comparison",
+    "synthesis"
+  ],
+  "codebook": {
+    "version": "grain-tools-1",
+    "fields": {
+      "instrument": {
+        "definition": "政府为实现政策意图实际部署的干预手段",
+        "labels": [
+          "funding",
+          "technology",
+          "infrastructure",
+          "regulation",
+          "planning",
+          "finance",
+          "price",
+          "organization",
+          "procurement",
+          "demand"
+        ]
+      },
+      "goal": {
+        "definition": "原文明示的政策意图；与工具分开",
+        "labels": [
+          "稳产保供",
+          "提质增效",
+          "产业升级",
+          "风险防控",
+          "科技支撑",
+          "绿色发展",
+          "责任落实",
+          "市场稳定",
+          "质量安全",
+          "食物营养"
+        ]
+      },
+      "actor": {
+        "definition": "条款中的行动责任主体"
+      },
+      "stage": {
+        "definition": "具体措施作用的治理环节"
+      },
+      "target": {
+        "definition": "措施面向的支持或约束对象"
+      }
+    },
+    "relations": {
+      "serves": {
+        "definition": "原文明示工具服务目标"
+      },
+      "uses": {
+        "definition": "原文明示主体部署或执行工具"
+      },
+      "located_at": {
+        "definition": "原文明示工具作用于该环节"
+      },
+      "targets": {
+        "definition": "原文明示工具面向该对象"
+      }
+    }
+  },
+  "instrument_atlas": {
+    "tools": {
+      "funding": {
+        "label": "财政投入与补贴",
+        "family": "供给型",
+        "decision": "直接提供资金或补贴；税收减免另归金融税收，避免重复一项行动"
+      },
+      "technology": {
+        "label": "科技与人才支持",
+        "family": "供给型",
+        "decision": "提供科研、人才或培训支持；仅提出创新目标不计"
+      },
+      "infrastructure": {
+        "label": "基础设施与公共服务",
+        "family": "供给型",
+        "decision": "提供公共设施或服务；建设目标与具体供给安排分开"
+      },
+      "regulation": {
+        "label": "法规标准与监督",
+        "family": "环境型",
+        "decision": "规定标准、监督、检查或处罚；仅引用法规名称不计"
+      },
+      "planning": {
+        "label": "规划责任与考核",
+        "family": "环境型",
+        "decision": "规定计划任务、责任分解或考核；一般愿景不计"
+      },
+      "finance": {
+        "label": "金融税收与风险安排",
+        "family": "环境型",
+        "decision": "明确贷款、税收、保险或风险分担；价格计价依据不等于价格调控"
+      },
+      "price": {
+        "label": "价格与市场调控",
+        "family": "环境型",
+        "decision": "明确价格形成、干预或调节；仅提到价格风险不计"
+      },
+      "organization": {
+        "label": "产业组织与经营引导",
+        "family": "环境型",
+        "decision": "明确经营组织、准入或组织方式；主体名称不等于组织手段"
+      },
+      "procurement": {
+        "label": "政府购买与政策性收购",
+        "family": "需求型",
+        "decision": "政府作为购买方形成需求；一般财政补助不计采购"
+      },
+      "demand": {
+        "label": "消费与贸易引导",
+        "family": "需求型",
+        "decision": "以消费、贸易或产品应用安排影响需求；外贸背景描述不计"
+      }
+    },
+    "period_order": [],
+    "taxonomy_status": "study_adaptable_starting_framework"
+  }
+}
